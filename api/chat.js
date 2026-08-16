@@ -15,44 +15,48 @@ export default async function handler(req, res) {
         }
 
         const response = await fetch(
-            "https://api.openai.com/v1/responses",
+            "https://router.huggingface.co/v1/chat/completions",
             {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
-                    "Authorization": `Bearer ${process.env.OPENAI_API_KEY}`
+                    "Authorization": `Bearer ${process.env.HF_TOKEN}`
                 },
                 body: JSON.stringify({
-                    model: "gpt-5.6",
-                    input:
-                        "You are an AI Career Assistant for students. " +
-                        "Give clear, useful and beginner-friendly career advice.\n\n" +
-                        "Student question: " + question
+                    model: "openai/gpt-oss-120b:groq",
+                    messages: [
+                        {
+                            role: "system",
+                            content:
+                                "You are an AI Career Assistant for students. " +
+                                "Give clear, useful and beginner-friendly career advice."
+                        },
+                        {
+                            role: "user",
+                            content: question
+                        }
+                    ],
+                    max_tokens: 500
                 })
             }
         );
 
         const data = await response.json();
 
-        console.log("OpenAI response:", JSON.stringify(data, null, 2));
+        console.log("Hugging Face response:", JSON.stringify(data, null, 2));
 
         if (!response.ok) {
-            console.error("OpenAI error:", data);
+            console.error("Hugging Face error:", data);
 
             return res.status(response.status).json({
                 error: "AI request failed",
-                details: data?.error?.message || "Unknown OpenAI error"
+                details: data?.error || "Unknown Hugging Face error"
             });
         }
 
-        // Get text from the Responses API output
         const answer =
-            data.output
-                ?.filter(item => item.type === "message")
-                ?.flatMap(item => item.content || [])
-                ?.filter(content => content.type === "output_text")
-                ?.map(content => content.text)
-                ?.join("\n") || "No answer received.";
+            data?.choices?.[0]?.message?.content ||
+            "No answer received.";
 
         return res.status(200).json({
             answer
