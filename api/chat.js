@@ -28,7 +28,8 @@ export default async function handler(req, res) {
                         {
                             role: "system",
                             content:
-                                "You are an AI Career Assistant for students. Give clear, useful and beginner-friendly career advice."
+                                "You are an AI Career Assistant for students. " +
+                                "Give clear, useful and beginner-friendly career advice."
                         },
                         {
                             role: "user",
@@ -42,25 +43,30 @@ export default async function handler(req, res) {
 
         const data = await response.json();
 
+        console.log("Hugging Face response:", data);
+
         if (!response.ok) {
             console.error("Hugging Face error:", data);
 
             return res.status(response.status).json({
-                error: "AI request failed"
+                error: data?.error || "AI request failed"
             });
         }
 
+        const answer =
+            data?.choices?.[0]?.message?.content ||
+            "No answer received.";
+
         return res.status(200).json({
-            answer:
-                data.choices?.[0]?.message?.content ||
-                "No answer received."
+            answer
         });
 
     } catch (error) {
         console.error("Server error:", error);
 
         return res.status(500).json({
-            error: "Server error"
+            error: "Server error",
+            details: error.message
         });
     }
 }
