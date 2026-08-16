@@ -13,21 +13,29 @@ export default async function handler(req, res) {
                 error: "Question is required"
             });
         }
-console.log("API KEY EXISTS:", !!process.env.OPENAI_API_KEY);
+
         const response = await fetch(
-            "https://api.openai.com/v1/responses",
+            "https://router.huggingface.co/v1/chat/completions",
             {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
-                    "Authorization": `Bearer ${process.env.OPENAI_API_KEY}`
+                    "Authorization": `Bearer ${process.env.HUGGINGFACE_API_KEY}`
                 },
                 body: JSON.stringify({
-                    model: "gpt-5.6",
-                    input:
-                        "You are an AI Career Assistant for students. " +
-                        "Give clear, useful and beginner-friendly career advice.\n\n" +
-                        "Student question: " + question
+                    model: "Qwen/Qwen3-32B",
+                    messages: [
+                        {
+                            role: "system",
+                            content:
+                                "You are an AI Career Assistant for students. Give clear, useful and beginner-friendly career advice."
+                        },
+                        {
+                            role: "user",
+                            content: question
+                        }
+                    ],
+                    max_tokens: 500
                 })
             }
         );
@@ -35,7 +43,7 @@ console.log("API KEY EXISTS:", !!process.env.OPENAI_API_KEY);
         const data = await response.json();
 
         if (!response.ok) {
-            console.error("OpenAI error:", data);
+            console.error("Hugging Face error:", data);
 
             return res.status(response.status).json({
                 error: "AI request failed"
@@ -43,7 +51,9 @@ console.log("API KEY EXISTS:", !!process.env.OPENAI_API_KEY);
         }
 
         return res.status(200).json({
-            answer: data.output_text || "No answer received."
+            answer:
+                data.choices?.[0]?.message?.content ||
+                "No answer received."
         });
 
     } catch (error) {
