@@ -13,7 +13,7 @@ export default async function handler(req, res) {
                 error: "Question is required"
             });
         }
-
+console.log("API KEY EXISTS:", !!process.env.OPENAI_API_KEY);
         const response = await fetch(
             "https://api.openai.com/v1/responses",
             {
