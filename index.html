@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>AI Skill Path</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>AI Skill Path</h1>
+
+    <h2 class="highlight">
+        🚀 Smart Learning & Career Roadmap
+    </h2>
+
+    <input
+        type="text"
+        id="studentName"
+        placeholder="Enter Your Name">
+
+    <select id="career">
+        <option value="">Select Career</option>
+        <option value="Data Analyst">Data Analyst</option>
+        <option value="AI Engineer">AI Engineer</option>
+        <option value="Web Developer">Web Developer</option>
+        <option value="Cyber Security">Cyber Security</option>
+    </select>
+
+    <input
+        type="text"
+        id="knownSkills"
+        placeholder="Enter Known Skills (Example: python, sql)">
+
+    <button onclick="generateRoadmap()">
+        Generate Roadmap
+    </button>
+
+    <!-- Welcome Card -->
+    <div id="result" class="card" style="display:none;"></div>
+
+    <!-- Skill Gap -->
+    <div id="skills" class="card" style="display:none;">
+        <h3>📊 Skill Gap Analysis</h3>
+    </div>
+
+    <!-- Progress -->
+    <div id="progressCard" class="card" style="display:none;">
+        <h3>📈 Progress Dashboard</h3>
+
+        <div class="progress-container">
+            <div id="progressBar" class="progress-bar">
+                0%
+            </div>
+        </div>
+
+        <p id="progress"></p>
+    </div>
+
+    <!-- Study Plan -->
+    <div id="studyPlan" class="card" style="display:none;"></div>
+
+    <!-- Career Suggestion -->
+    <div id="careerSuggestion" class="card" style="display:none;"></div>
+     <div id="readiness" class="card" style="display:none;"></div>
+        
+
+    <!-- Recommended Courses -->
+    <div id="courses" class="card" style="display:none;">
+        
+        <h3>📚 Recommended Courses</h3>
+    </div>
+    <div id="resources" class="card" style="display:none;"></div>
+        
+       
+
+    <!-- AI Career Assistant -->
+    <div class="card">
+
+        <h3>🤖 AI Career Assistant</h3>
+
+        <input
+            type="text"
+            id="userQuestion"
+            placeholder="Ask about careers">
+
+        <button onclick="askAI()">
+            Ask AI
+        </button>
+
+        <div id="chatbotResponse"></div>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
